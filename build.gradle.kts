@@ -1,7 +1,10 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    kotlin("jvm") version "1.9.0"
+    alias(libs.plugins.kotlin.jvm)
     application
-    id("org.cadixdev.licenser") version "0.6.1"
+    alias(libs.plugins.crankcase.common)
+    alias(libs.plugins.crankcase.licensing)
 }
 
 java {
@@ -10,62 +13,46 @@ java {
     }
 }
 
-license {
-    ext {
-        set("name", project.name)
-        set("organization", project.property("organization"))
-        set("url", project.property("url"))
-    }
-    header(rootProject.file("HEADER.txt"))
-}
-
-kotlin.target.compilations.configureEach {
-    kotlinOptions {
-        jvmTarget = "17"
-        options.optIn = listOf("kotlin.RequiresOptIn")
-    }
+kotlin.compilerOptions {
+    jvmTarget = JvmTarget.JVM_17
+    optIn = listOf("kotlin.RequiresOptIn")
 }
 
 application.mainClass.set("org.enginehub.rglovebox.MainKt")
 
-repositories {
-    mavenCentral()
-}
-
 dependencies {
-    implementation(platform(kotlin("bom")))
-    implementation(kotlin("stdlib-jdk8"))
+    implementation(platform(libs.kotlin.bom))
 
-    implementation(platform("org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.7.2"))
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-jdk8")
+    implementation(platform(libs.coroutines.bom))
+    implementation(libs.coroutines.core)
+    implementation(libs.coroutines.jdk8)
 
-    implementation(platform("io.ktor:ktor-bom:2.3.2"))
-    implementation("io.ktor:ktor-server-core")
-    implementation("io.ktor:ktor-server-netty")
-    implementation("io.ktor:ktor-server-caching-headers")
-    implementation("io.ktor:ktor-server-call-logging")
-    implementation("io.ktor:ktor-server-default-headers")
-    implementation("io.ktor:ktor-server-status-pages")
-    implementation("io.ktor:ktor-client-core")
-    implementation("io.ktor:ktor-client-okhttp")
+    implementation(platform(libs.ktor.bom))
+    implementation(libs.ktor.server.core)
+    implementation(libs.ktor.server.netty)
+    implementation(libs.ktor.server.cachingHeaders)
+    implementation(libs.ktor.server.callLogging)
+    implementation(libs.ktor.server.defaultHeaders)
+    implementation(libs.ktor.server.statusPages)
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.okhttp)
 
-    implementation("com.github.ajalt.clikt:clikt:4.1.0")
+    implementation(libs.clikt)
 
-    implementation("org.slf4j:slf4j-api:2.0.7")
-    implementation("ch.qos.logback:logback-classic:1.4.8")
-    implementation("ch.qos.logback:logback-core:1.4.8")
-    implementation("io.github.microutils:kotlin-logging-jvm:3.0.5")
+    implementation(libs.slf4j.api)
+    implementation(libs.logback.classic)
+    implementation(libs.logback.core)
+    implementation(libs.kotlinLogging)
 
-    implementation("com.google.guava:guava:32.1.1-jre")
-    implementation("com.google.jimfs:jimfs:1.3.0")
-    implementation("org.mapdb:mapdb:3.0.9")
+    implementation(libs.guava)
+    implementation(libs.jimfs)
+    implementation(libs.mapdb)
 
-    implementation(platform("com.fasterxml.jackson:jackson-bom:2.15.2"))
-    implementation("com.fasterxml.jackson.core:jackson-core")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
-    implementation("com.fasterxml.jackson.core:jackson-annotations")
-    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-xml")
-    runtimeOnly("com.fasterxml.woodstox:woodstox-core:6.5.1")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+    implementation(platform(libs.jackson.bom))
+    implementation(libs.jackson.core)
+    implementation(libs.jackson.databind)
+    implementation(libs.jackson.annotations)
+    implementation(libs.jackson.dataformat.xml)
+    runtimeOnly(libs.woodstox.core)
+    implementation(libs.jackson.module.kotlin)
 }

@@ -26,7 +26,7 @@
 package org.enginehub.rglovebox.cache
 
 import com.google.common.collect.ConcurrentHashMultiset
-import mu.KotlinLogging
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.enginehub.rglovebox.byteunits.ByteUnit
 import org.enginehub.rglovebox.byteunits.ByteValue
 import org.enginehub.rglovebox.lock.RWLock
@@ -38,7 +38,7 @@ private val logger = KotlinLogging.logger { }
 /**
  * If the [limit] is exceeded by the sum of values, drops the least-recently-used value.
  */
-class LimitedSizeCache<K, V : Sized>(
+class LimitedSizeCache<K : Any, V : Sized>(
     private val limit: ByteValue,
     private val onRemoval: (K, V) -> Unit,
 ) {

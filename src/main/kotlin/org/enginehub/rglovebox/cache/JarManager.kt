@@ -37,7 +37,7 @@ import io.ktor.utils.io.jvm.javaio.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.job
 import kotlinx.coroutines.withContext
-import mu.KotlinLogging
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.enginehub.rglovebox.MissingJavadocException
 import org.enginehub.rglovebox.byteunits.ByteValue
 import org.enginehub.rglovebox.maven.api.*
@@ -51,6 +51,7 @@ import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.*
 import java.util.zip.ZipInputStream
+import kotlin.io.path.extension
 
 private val logger = KotlinLogging.logger { }
 

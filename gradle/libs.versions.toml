@@ -1,0 +1,48 @@
+[versions]
+kotlin = "2.4.21"
+crankcase = "0.1.3"
+coroutines = "1.11.0"
+ktor = "3.6.2"
+jackson = "2.23.0"
+logback = "1.6.8"
+
+[libraries]
+kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin" }
+
+coroutines-bom = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-bom", version.ref = "coroutines" }
+coroutines-core.module = "org.jetbrains.kotlinx:kotlinx-coroutines-core"
+coroutines-jdk8.module = "org.jetbrains.kotlinx:kotlinx-coroutines-jdk8"
+
+ktor-bom = { module = "io.ktor:ktor-bom", version.ref = "ktor" }
+ktor-server-core.module = "io.ktor:ktor-server-core"
+ktor-server-netty.module = "io.ktor:ktor-server-netty"
+ktor-server-cachingHeaders.module = "io.ktor:ktor-server-caching-headers"
+ktor-server-callLogging.module = "io.ktor:ktor-server-call-logging"
+ktor-server-defaultHeaders.module = "io.ktor:ktor-server-default-headers"
+ktor-server-statusPages.module = "io.ktor:ktor-server-status-pages"
+ktor-client-core.module = "io.ktor:ktor-client-core"
+ktor-client-okhttp.module = "io.ktor:ktor-client-okhttp"
+
+clikt = "com.github.ajalt.clikt:clikt:5.2.1"
+
+slf4j-api = "org.slf4j:slf4j-api:2.0.20"
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+logback-core = { module = "ch.qos.logback:logback-core", version.ref = "logback" }
+kotlinLogging = "io.github.oshai:kotlin-logging-jvm:8.0.7"
+
+guava = "com.google.guava:guava:33.8.0-jre"
+jimfs = "com.google.jimfs:jimfs:1.3.2"
+mapdb = "org.mapdb:mapdb:3.1.0"
+
+jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version.ref = "jackson" }
+jackson-core.module = "com.fasterxml.jackson.core:jackson-core"
+jackson-databind.module = "com.fasterxml.jackson.core:jackson-databind"
+jackson-annotations.module = "com.fasterxml.jackson.core:jackson-annotations"
+jackson-dataformat-xml.module = "com.fasterxml.jackson.dataformat:jackson-dataformat-xml"
+jackson-module-kotlin.module = "com.fasterxml.jackson.module:jackson-module-kotlin"
+woodstox-core = "com.fasterxml.woodstox:woodstox-core:7.3.0"
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+crankcase-common = { id = "org.enginehub.crankcase.common", version.ref = "crankcase" }
+crankcase-licensing = { id = "org.enginehub.crankcase.licensing", version.ref = "crankcase" }

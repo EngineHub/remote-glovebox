@@ -26,7 +26,9 @@
 package org.enginehub.rglovebox
 
 import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.Context
 import com.github.ajalt.clikt.core.context
+import com.github.ajalt.clikt.core.main
 import com.github.ajalt.clikt.output.MordantHelpFormatter
 import com.github.ajalt.clikt.parameters.options.default
 import com.github.ajalt.clikt.parameters.options.option
@@ -39,14 +41,13 @@ import io.ktor.server.engine.*
 import io.ktor.server.http.content.*
 import io.ktor.server.netty.*
 import io.ktor.server.plugins.cachingheaders.*
-import io.ktor.server.plugins.callloging.*
+import io.ktor.server.plugins.calllogging.*
 import io.ktor.server.plugins.defaultheaders.*
 import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import io.ktor.util.pipeline.*
-import mu.KotlinLogging
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.enginehub.rglovebox.byteunits.ByteUnit
 import org.enginehub.rglovebox.byteunits.ByteValue
 import org.enginehub.rglovebox.cache.JarManager
@@ -62,7 +63,9 @@ private val logger = KotlinLogging.logger { }
 
 fun main(argv: Array<String>) = Main().main(argv)
 
-class Main : CliktCommand(help = "Run remote-glovebox", name = "remote-glovebox") {
+class Main : CliktCommand(name = "remote-glovebox") {
+    override fun help(context: Context) = "Run remote-glovebox"
+
     private val host by option(help = "The host to bind to").default("localhost")
     private val port by option(help = "The port to bind to").int().default(58972)
     private val maven by option(help = "The maven site to load from")
@@ -144,7 +147,7 @@ fun Application.module(jarManager: JarManager) {
     }
 }
 
-private suspend fun PipelineContext<Unit, ApplicationCall>.serveJarEntry(
+private suspend fun RoutingContext.serveJarEntry(
     jarManager: JarManager
 ) {
     val group = call.parameters["group"]!!

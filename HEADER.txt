@@ -1,6 +1,6 @@
-This file is part of ${name}, licensed under GPLv3 or any later version.
+This file is part of remote-glovebox, licensed under GPLv3 or any later version.
 
-Copyright (c) ${organization} <${url}>
+Copyright (c) EngineHub <https://enginehub.org>
 Copyright (c) contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
